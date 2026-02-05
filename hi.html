@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tell Me About Me ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffddc1, #ffb6b6);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4d6d;
+    }
+
+    #inputBox {
+      width: 100%;
+      max-width: 600px;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 2px solid #ff4d6d;
+      box-sizing: border-box;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #submitBtn, #nextPageBtn {
+      display: block;
+      margin: 10px auto 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    #nextPageBtn {
+      display: none; /* hidden initially */
+      background: #4CAF50;
+    }
+
+    .answer {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      max-width: 600px;
+      word-wrap: break-word;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tell me what you like about me ❤️</h1>
+  <textarea id="inputBox" placeholder="Write your feelings here..." rows="4"></textarea>
+  <button id="submitBtn">Send</button>
+  <button id="nextPageBtn">Next Page</button>
+
+  <div id="answersContainer"></div>
+
+  <script>
+    const inputBox = document.getElementById("inputBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const answersContainer = document.getElementById("answersContainer");
+
+    submitBtn.addEventListener("click", () => {
+      const text = inputBox.value.trim();
+      if(text === "") {
+        alert("Please write something 😄");
+        return;
+      }
+
+      // Create a new answer box
+      const answerDiv = document.createElement("div");
+      answerDiv.className = "answer";
+      answerDiv.textContent = text;
+
+      // Add it below previous answers
+      answersContainer.appendChild(answerDiv);
+
+      // Clear the input
+      inputBox.value = "";
+
+      // Show next page button after first answer
+      nextPageBtn.style.display = "block";
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      window.location.href = "indexx.html"; // redirect to next page
+    });
+  </script>
+
+</body>
+</html>
+>
